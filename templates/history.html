@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}History - Password Strength Checker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+    <h1 class="h4">Analysis history</h1>
+    <p class="text-body-secondary">
+      Anonymous metadata for this browser session only. No password, and no
+      value derived from a password, is recorded here.
+    </p>
+
+    {% if rows %}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th scope="col">When</th>
+            <th scope="col">Length</th>
+            <th scope="col">Upper</th>
+            <th scope="col">Lower</th>
+            <th scope="col">Number</th>
+            <th scope="col">Special</th>
+            <th scope="col">On blocklist</th>
+            <th scope="col">Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td class="text-body-secondary small">{{ row.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ row.password_length }}</td>
+            <td>{{ 'yes' if row.has_uppercase else 'no' }}</td>
+            <td>{{ 'yes' if row.has_lowercase else 'no' }}</td>
+            <td>{{ 'yes' if row.has_number else 'no' }}</td>
+            <td>{{ 'yes' if row.has_special_char else 'no' }}</td>
+            <td>{{ 'yes' if row.is_common else 'no' }}</td>
+            <td><span class="badge text-bg-secondary">{{ row.strength_level }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-body-secondary">Nothing recorded yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

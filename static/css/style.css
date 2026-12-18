@@ -1,0 +1,22 @@
+.progress {
+  height: 0.65rem;
+}
+
+.progress-bar {
+  transition: width 0.2s ease-in-out;
+}
+
+.strength-weak { background-color: #dc3545; }
+.strength-medium { background-color: #fd7e14; }
+.strength-strong { background-color: #198754; }
+
+.badge.verdict-weak { background-color: #dc3545; }
+.badge.verdict-medium { background-color: #fd7e14; }
+.badge.verdict-strong { background-color: #198754; }
+
+.badge.check-passed { background-color: #198754; }
+.badge.check-review { background-color: #fd7e14; }
+
+#character-types .badge {
+  font-weight: 500;
+}

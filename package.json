@@ -1,0 +1,6 @@
+{
+  "name": "password-strength-checker",
+  "private": true,
+  "type": "module",
+  "description": "Marks static/js/*.js as ES modules so Node can run the parity tests."
+}

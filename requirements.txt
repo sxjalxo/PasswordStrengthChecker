@@ -1,0 +1,8 @@
+flask>=3.0
+flask-sqlalchemy>=3.1
+
+# Development
+pytest>=8.0
+
+# Optional extra from the project guide, not used by this version:
+# zxcvbn   # third-party guessability estimation

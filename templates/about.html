@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}About - Password Strength Checker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <h1 class="h4">About this project</h1>
+    <p>
+      This application evaluates how strong a password is and explains how to
+      improve it. It checks length, character variety, whether the password
+      appears on a common-password blocklist, and whether it contains
+      predictable patterns such as sequences, keyboard runs or repetition.
+    </p>
+
+    <h2 class="h6 mt-4">How the score works</h2>
+    <p class="mb-2">
+      Scoring follows current NIST guidance: length and blocklist matching
+      carry the most weight, and character variety is a supporting signal
+      rather than a requirement. A long passphrase of unrelated words beats a
+      short password with four character types.
+    </p>
+    <ul>
+      <li>3 points per character, counting up to 24 characters.</li>
+      <li>8 points for each character class beyond the first.</li>
+      <li>Up to 40 points removed, in proportion to how much of the password
+          predictable patterns cover.</li>
+      <li>A blocklist match caps the score at 10 and forces a Weak verdict.</li>
+    </ul>
+
+    <h2 class="h6 mt-4">How your password is handled</h2>
+    <ul>
+      <li>The analysis runs in your browser. The password is not sent to the server.</li>
+      <li>It is never stored in the database, in a cookie, in local storage or in a log.</li>
+      <li>Only non-sensitive metadata is recorded: length, which character types
+          were present, whether it matched the blocklist, and the verdict.</li>
+    </ul>
+
+    <h2 class="h6 mt-4">Limitations</h2>
+    <ul>
+      <li>The blocklist is a small educational list, not a maintained breach corpus.</li>
+      <li>Guessability is estimated with simple rules, not a trained model.</li>
+      <li>The score is an educational indicator, not a measured probability.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

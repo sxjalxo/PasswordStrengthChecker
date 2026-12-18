@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+
+    <div class="card mb-4">
+      <div class="card-body">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <div class="input-group">
+          <input type="password" class="form-control" id="password"
+                 placeholder="Enter your password" autocomplete="new-password"
+                 autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button class="btn btn-outline-secondary" type="button" id="toggle-visibility"
+                  aria-label="Show or hide the password">Show</button>
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-primary" type="button" id="analyze">Analyze password</button>
+          <button class="btn btn-outline-secondary" type="button" id="clear">Clear</button>
+          {% if settings.enable_password_generator %}
+          <button class="btn btn-outline-primary ms-auto" type="button" id="generate">
+            Generate a strong password
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb-4" id="results" hidden>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-baseline">
+          <span class="fw-semibold">Password strength</span>
+          <span id="strength-label" class="badge">—</span>
+        </div>
+        <div class="progress mt-2" role="progressbar" aria-label="Password strength"
+             aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" id="strength-bar" style="width: 0%"></div>
+        </div>
+        <p class="text-body-secondary small mt-1 mb-0">
+          Score <span id="score">0</span>/100. An educational indicator, not a
+          guaranteed measure of resistance to attack.
+        </p>
+
+        <hr>
+
+        <h2 class="h6">Password analysis</h2>
+        <ul class="list-unstyled mb-0" id="checks">
+          <li class="d-flex justify-content-between py-1">
+            <span>Length requirement</span>
+            <span><span class="text-body-secondary small me-2" id="length-detail"></span>
+              <span class="badge" id="length-check">—</span></span>
+          </li>
+          <li class="d-flex justify-content-between py-1">
+            <span>Common password check</span>
+            <span><span class="text-body-secondary small me-2" id="common-detail"></span>
+              <span class="badge" id="common-check">—</span></span>
+          </li>
+          <li class="d-flex justify-content-between py-1">
+            <span>Predictable patterns</span>
+            <span><span class="text-body-secondary small me-2" id="pattern-detail"></span>
+              <span class="badge" id="pattern-check">—</span></span>
+          </li>
+        </ul>
+
+        <hr>
+
+        <h2 class="h6">Character types</h2>
+        <div id="character-types" class="d-flex flex-wrap gap-2"></div>
+
+        {% if settings.show_suggestions %}
+        <div id="suggestions-block" hidden>
+          <hr>
+          <h2 class="h6">Suggestions</h2>
+          <ul id="suggestions" class="mb-0"></ul>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script type="application/json" id="blocklist">{{ blocklist | safe }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}
